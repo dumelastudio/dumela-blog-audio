@@ -1,0 +1,512 @@
+.dumela-blog-audio {
+  --dba-accent: #ff4e31;
+  --dba-ink: #242221;
+  --dba-ivory: #f9f5f1;
+  --dba-muted: #c3bcb5;
+  --dba-wave: #92867e;
+
+  box-sizing: border-box;
+  container: dumela-audio / inline-size;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 20px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  direction: ltr;
+}
+
+.dumela-blog-audio [data-dba-controls],
+.dumela-blog-audio [data-dba-controls] * {
+  box-sizing: border-box;
+}
+
+.dumela-blog-audio [data-dba-controls] {
+  display: grid;
+  grid-template:
+    "play transport timeline cover speed" auto /
+    auto auto minmax(84px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  background: var(--dba-ink);
+  border: 1px solid #382f2b;
+  border-radius: 999px;
+  color: var(--dba-ivory);
+  color-scheme: dark;
+  box-shadow: 0 2px 7px rgb(36 34 33 / 10%);
+}
+
+.dumela-blog-audio [data-dba-controls][hidden],
+.dumela-blog-audio audio[data-dba-audio] {
+  display: none;
+}
+
+.dumela-blog-audio [data-dba-cover] {
+  grid-area: cover;
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  object-fit: cover;
+  background-color: #49362d;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dumela-blog-audio [data-dba-cover] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.dumela-blog-audio [data-dba-controls] button {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  transform: none;
+}
+
+.dumela-blog-audio [data-dba-controls] button::before,
+.dumela-blog-audio [data-dba-controls] button::after {
+  display: none;
+}
+
+.dumela-blog-audio [data-dba-controls] [data-dba-play] {
+  grid-area: play;
+  width: 44px;
+  height: 44px;
+  background: var(--dba-accent);
+  color: var(--dba-ink);
+  transition: background-color 150ms ease;
+}
+
+.dumela-blog-audio [data-dba-controls] [data-dba-play]:hover {
+  background-color: #ff745e;
+  color: var(--dba-ink);
+}
+
+.dumela-blog-audio [data-dba-controls] button svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  max-width: none;
+  margin: 0;
+}
+
+.dumela-blog-audio [data-dba-play-icon] {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.dumela-blog-audio [data-dba-controls] [data-dba-icon-pause],
+.dumela-blog-audio[data-dba-state="playing"] [data-dba-controls] [data-dba-icon-play],
+.dumela-blog-audio[data-dba-state="loading"] [data-dba-controls] [data-dba-icon-play] {
+  display: none;
+}
+
+.dumela-blog-audio[data-dba-state="playing"] [data-dba-controls] [data-dba-icon-pause],
+.dumela-blog-audio[data-dba-state="loading"] [data-dba-controls] [data-dba-icon-pause] {
+  display: block;
+}
+
+.dumela-blog-audio[data-dba-state="loading"] [data-dba-play-icon] {
+  opacity: .62;
+}
+
+.dumela-blog-audio [data-dba-transport] {
+  grid-area: transport;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0;
+}
+
+.dumela-blog-audio [data-dba-transport] button {
+  width: 38px;
+  height: 38px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dumela-blog-audio [data-dba-transport] button:hover:not([aria-disabled="true"]) {
+  background-color: #3b3430;
+  color: var(--dba-ivory);
+}
+
+.dumela-blog-audio [data-dba-transport] button[aria-disabled="true"] {
+  opacity: .5;
+  cursor: default;
+}
+
+.dumela-blog-audio [data-dba-timeline] {
+  grid-area: timeline;
+  display: grid;
+  grid-template:
+    "caption clock" auto
+    "track track" 27px /
+    minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1px 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.dumela-blog-audio [data-dba-caption] {
+  grid-area: caption;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  color: var(--dba-ivory);
+  font-size: .8125rem;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dumela-blog-audio [data-dba-clock] {
+  grid-area: clock;
+  display: flex;
+  align-items: baseline;
+  justify-self: end;
+  gap: 3px;
+  margin: 0;
+  color: var(--dba-muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.dumela-blog-audio [data-dba-track] {
+  grid-area: track;
+  position: relative;
+  min-width: 0;
+  height: 27px;
+  margin: 0;
+}
+
+.dumela-blog-audio [data-dba-wave] {
+  position: absolute;
+  inset: 3px 2px;
+  pointer-events: none;
+}
+
+.dumela-blog-audio [data-dba-wave]:not([data-dba-has-peaks])::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--dba-accent) var(--dba-progress, 0%), var(--dba-wave) 0);
+}
+
+.dumela-blog-audio [data-dba-wave-bars] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  color: var(--dba-wave);
+}
+
+.dumela-blog-audio [data-dba-caption-short] {
+  display: none;
+}
+
+.dumela-blog-audio [data-dba-wave-fill] {
+  color: var(--dba-accent);
+  clip-path: inset(0 calc(100% - var(--dba-progress, 0%)) 0 0);
+}
+
+.dumela-blog-audio[data-dba-state="playing"] [data-dba-wave-fill] {
+  transition: clip-path 180ms linear;
+}
+
+.dumela-blog-audio [data-dba-track] [data-dba-progress] {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.dumela-blog-audio [data-dba-progress]::-webkit-slider-runnable-track {
+  height: 27px;
+  background: transparent;
+}
+
+.dumela-blog-audio [data-dba-progress]::-moz-range-track {
+  height: 27px;
+  background: transparent;
+}
+
+.dumela-blog-audio [data-dba-progress]::-webkit-slider-thumb {
+  appearance: none;
+  width: 6px;
+  height: 21px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--dba-ivory);
+  opacity: 0;
+}
+
+.dumela-blog-audio [data-dba-progress]::-moz-range-thumb {
+  width: 6px;
+  height: 21px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--dba-ivory);
+  opacity: 0;
+}
+
+.dumela-blog-audio [data-dba-progress]:is(:hover, :focus-visible)::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.dumela-blog-audio [data-dba-progress]:is(:hover, :focus-visible)::-moz-range-thumb {
+  opacity: 1;
+}
+
+.dumela-blog-audio [data-dba-speed-wrap] {
+  grid-area: speed;
+  position: relative;
+  justify-self: end;
+  margin: 0;
+}
+
+.dumela-blog-audio [data-dba-controls] [data-dba-speed] {
+  min-width: 42px;
+  min-height: 40px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 7px;
+  font-size: .8125rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.dumela-blog-audio [data-dba-controls] [data-dba-speed]:is(:hover, [aria-expanded="true"]) {
+  background: #ff684724;
+  color: #ff8d77;
+}
+
+.dumela-blog-audio [data-dba-speed-menu] {
+  position: absolute;
+  z-index: 5;
+  inset: auto -4px calc(100% + 7px) auto;
+  display: grid;
+  gap: 1px;
+  width: 82px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  background: #222329;
+  box-shadow: 0 8px 24px #0009;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dumela-blog-audio [data-dba-speed-menu][hidden] {
+  display: none;
+}
+
+.dumela-blog-audio [data-dba-menu-below] [data-dba-speed-menu] {
+  inset-block: calc(100% + 7px) auto;
+}
+
+.dumela-blog-audio [data-dba-speed-wrap]:has([aria-expanded="true"])::before {
+  content: "";
+  position: absolute;
+  inset: auto -4px 100% auto;
+  width: 82px;
+  height: 7px;
+}
+
+.dumela-blog-audio [data-dba-menu-below]:has([aria-expanded="true"])::before {
+  inset-block: 100% auto;
+}
+
+.dumela-blog-audio [data-dba-speed-menu] button {
+  min-height: 24px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  color: #d7d4ce;
+  font-size: .75rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.dumela-blog-audio [data-dba-speed-menu] button:is(:hover, :focus-visible) {
+  background: #ffffff12;
+  color: var(--dba-ivory);
+}
+
+.dumela-blog-audio [data-dba-speed-menu] button[aria-checked="true"] {
+  background: #ff684724;
+  color: #ff8d77;
+}
+
+.dumela-blog-audio:focus,
+.dumela-blog-audio [data-dba-controls] :focus {
+  outline: none;
+}
+
+[data-dba-keyboard] .dumela-blog-audio:focus-visible {
+  outline: 2px solid #b7371d;
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+[data-dba-keyboard] .dumela-blog-audio [data-dba-controls] :focus-visible {
+  outline: 2px solid var(--dba-ivory);
+  outline-offset: 2px;
+}
+
+.dumela-blog-audio [data-dba-label],
+.dumela-blog-audio:not([data-dba-state="error"]) [data-dba-status] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dumela-blog-audio[data-dba-state="error"] [data-dba-status] {
+  display: block;
+  padding-inline-start: 7px;
+  margin: 8px 0 0;
+  color: #a52d18;
+  font: inherit;
+  font-weight: 600;
+}
+
+.dumela-blog-audio noscript audio {
+  width: 100%;
+  max-width: 100%;
+}
+
+@container dumela-audio (max-width: 470px) {
+  .dumela-blog-audio [data-dba-controls] {
+    grid-template:
+      "play timeline timeline timeline" auto
+      "transport transport cover speed" auto /
+      auto minmax(0, 1fr) auto auto;
+    gap: 2px 8px;
+    padding: 8px 10px 6px 8px;
+    border-radius: 25px;
+  }
+
+  .dumela-blog-audio [data-dba-cover] {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dumela-blog-audio [data-dba-clock] {
+    font-size: .6875rem;
+  }
+
+}
+
+@container dumela-audio (max-width: 325px) {
+  .dumela-blog-audio [data-dba-caption-full] {
+    display: none;
+  }
+
+  .dumela-blog-audio [data-dba-caption-short] {
+    display: inline;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 600px) {
+    .dumela-blog-audio [data-dba-controls] {
+      grid-template:
+        "play timeline timeline timeline" auto
+        "transport transport cover speed" auto /
+        auto minmax(0, 1fr) auto auto;
+      gap: 2px 8px;
+      padding: 8px 10px 6px 8px;
+      border-radius: 25px;
+    }
+
+    .dumela-blog-audio [data-dba-cover] {
+      width: 34px;
+      height: 34px;
+    }
+
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dumela-blog-audio [data-dba-controls] button,
+  .dumela-blog-audio[data-dba-state="playing"] [data-dba-wave-fill] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dumela-blog-audio [data-dba-controls] {
+    border: 1px solid ButtonText;
+  }
+
+  .dumela-blog-audio [data-dba-controls] [data-dba-play] {
+    border: 1px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .dumela-blog-audio [data-dba-wave-bars] {
+    forced-color-adjust: none;
+    color: GrayText;
+  }
+
+  .dumela-blog-audio [data-dba-wave-fill] {
+    color: Highlight;
+  }
+
+  [data-dba-keyboard] .dumela-blog-audio [data-dba-controls] :focus-visible {
+    outline-color: Highlight;
+  }
+}
